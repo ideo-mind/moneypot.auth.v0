@@ -4,6 +4,14 @@
 
 @baseUrl = http://localhost:8787
 ###
+GET {{baseUrl}}/debug
+Accept: application/json
+
+HTTP/1.1 200  - OK
+transfer-encoding: chunked
+content-type: application/json
+content-encoding: gzip
+###
 GET {{baseUrl}}/
 Accept: application/json
 
@@ -30,7 +38,7 @@ Accept: application/json
 
 HTTP/1.1 500  - Internal Server Error
 transfer-encoding: chunked
-content-type: text/plain; charset=utf-8
+content-type: application/json
 content-encoding: gzip
 ###
 POST {{baseUrl}}/register
@@ -43,7 +51,7 @@ Accept: application/json
 
 HTTP/1.1 500  - Internal Server Error
 transfer-encoding: chunked
-content-type: text/plain; charset=utf-8
+content-type: application/json
 content-encoding: gzip
 ###
 POST {{baseUrl}}/verify
@@ -55,9 +63,9 @@ Accept: application/json
     "character": "Q"
 }
 
-HTTP/1.1 500  - Internal Server Error
+HTTP/1.1 200  - OK
 transfer-encoding: chunked
-content-type: text/plain; charset=utf-8
+content-type: application/json
 content-encoding: gzip
 ###
 POST {{baseUrl}}/verify
@@ -69,9 +77,9 @@ Accept: application/json
     "character": "X"
 }
 
-HTTP/1.1 500  - Internal Server Error
+HTTP/1.1 200  - OK
 transfer-encoding: chunked
-content-type: text/plain; charset=utf-8
+content-type: application/json
 content-encoding: gzip
 ###
 POST {{baseUrl}}/verify
@@ -83,7 +91,7 @@ Accept: application/json
     "character": "A"
 }
 
-HTTP/1.1 500  - Internal Server Error
+HTTP/1.1 200  - OK
 transfer-encoding: chunked
-content-type: text/plain; charset=utf-8
+content-type: application/json
 content-encoding: gzip

@@ -39,8 +39,23 @@ class PotStore:
             str: The UTF-8 character associated with the pot_id or None if not found
         """
         try:
-            return await self.kv.get(PotStore.key(pot_id))
-        except Exception:
+            # Check if kv is valid
+            if self.kv is None:
+                print("KV binding is None!")
+                return None
+
+            # Print KV binding type for debugging
+            print(f"KV type: {type(self.kv)}")
+            print(f"KV dir: {dir(self.kv)}")
+
+            # Try to get the value
+            result = await self.kv.get(PotStore.key(pot_id))
+            print(f"KV get result: {result}")
+            return result
+        except Exception as e:
+            print(f"KV get exception: {str(e)}")
+            import traceback
+            print(traceback.format_exc())
             return None
 
     async def put(self, pot_id: int, character: str) -> bool:
@@ -55,9 +70,24 @@ class PotStore:
             bool: True if successful, False otherwise
         """
         try:
-            await self.kv.put(PotStore.key(pot_id), character)
+            # Check if kv is valid
+            if self.kv is None:
+                print("KV binding is None!")
+                return False
+
+            # Print KV binding type for debugging
+            print(f"KV type: {type(self.kv)}")
+            print(f"KV dir: {dir(self.kv)}")
+
+            # Try to put the value
+            key = PotStore.key(pot_id)
+            print(f"Putting {character} at key {key}")
+            await self.kv.put(key, character)
             return True
-        except Exception:
+        except Exception as e:
+            print(f"KV put exception: {str(e)}")
+            import traceback
+            print(traceback.format_exc())
             return False
 
     async def delete(self, pot_id: int) -> bool:
