@@ -8,4 +8,4 @@ set export
 
 
 dev *ARGS:
-  wrangler dev {{ARGS}}
+  pywrangler dev {{ARGS}}
