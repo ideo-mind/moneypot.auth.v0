@@ -3,16 +3,23 @@
 # You can use this with REST Client extensions in VS Code or other HTTP client tools.
 
 @baseUrl = http://localhost:8787
-
-### Root endpoint - Get API info
+###
 GET {{baseUrl}}/
 Accept: application/json
 
-### Status endpoint - Check API status
+HTTP/1.1 200  - OK
+transfer-encoding: chunked
+content-type: application/json
+content-encoding: gzip
+###
 GET {{baseUrl}}/status
 Accept: application/json
 
-### Register a new pot ID
+HTTP/1.1 200  - OK
+transfer-encoding: chunked
+content-type: application/json
+content-encoding: gzip
+###
 POST {{baseUrl}}/register
 Content-Type: application/json
 Accept: application/json
@@ -21,7 +28,11 @@ Accept: application/json
     "pot_id": 42
 }
 
-### Register another pot ID
+HTTP/1.1 500  - Internal Server Error
+transfer-encoding: chunked
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
+###
 POST {{baseUrl}}/register
 Content-Type: application/json
 Accept: application/json
@@ -30,7 +41,11 @@ Accept: application/json
     "pot_id": 123
 }
 
-### Verify a valid pot ID and character
+HTTP/1.1 500  - Internal Server Error
+transfer-encoding: chunked
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
+###
 POST {{baseUrl}}/verify
 Content-Type: application/json
 Accept: application/json
@@ -40,7 +55,11 @@ Accept: application/json
     "character": "Q"
 }
 
-### Verify an invalid pot ID and character
+HTTP/1.1 500  - Internal Server Error
+transfer-encoding: chunked
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
+###
 POST {{baseUrl}}/verify
 Content-Type: application/json
 Accept: application/json
@@ -50,7 +69,11 @@ Accept: application/json
     "character": "X"
 }
 
-### Verify a non-existent pot ID
+HTTP/1.1 500  - Internal Server Error
+transfer-encoding: chunked
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
+###
 POST {{baseUrl}}/verify
 Content-Type: application/json
 Accept: application/json
@@ -59,3 +82,8 @@ Accept: application/json
     "pot_id": 999,
     "character": "A"
 }
+
+HTTP/1.1 500  - Internal Server Error
+transfer-encoding: chunked
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
