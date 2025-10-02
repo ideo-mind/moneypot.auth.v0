@@ -1,0 +1,61 @@
+# Money Pot Verifier API
+# This file contains sample HTTP requests for testing the Money Pot Verifier API.
+# You can use this with REST Client extensions in VS Code or other HTTP client tools.
+
+@baseUrl = http://localhost:8787
+
+### Root endpoint - Get API info
+GET {{baseUrl}}/
+Accept: application/json
+
+### Status endpoint - Check API status
+GET {{baseUrl}}/status
+Accept: application/json
+
+### Register a new pot ID
+POST {{baseUrl}}/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pot_id": 42
+}
+
+### Register another pot ID
+POST {{baseUrl}}/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pot_id": 123
+}
+
+### Verify a valid pot ID and character
+POST {{baseUrl}}/verify
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pot_id": 42,
+    "character": "Q"
+}
+
+### Verify an invalid pot ID and character
+POST {{baseUrl}}/verify
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pot_id": 42,
+    "character": "X"
+}
+
+### Verify a non-existent pot ID
+POST {{baseUrl}}/verify
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pot_id": 999,
+    "character": "A"
+}

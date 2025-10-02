@@ -75,9 +75,6 @@ def dev_server(request):
         yield
         return
 
-    test_name = request.node.name
-    # Extract directory name from test name (e.g., "test_01_hello" -> "01-hello")
-    dir_name = test_name.replace("test_", "").replace("_", "-")
-
-    with pywrangler_dev_server(dir_name) as port:
+    # For money-pot-verifier test, just use the current directory
+    with pywrangler_dev_server(".") as port:
         yield port
