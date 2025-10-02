@@ -36,6 +36,10 @@ def test_money_pot_verifier(dev_server):
     # Store the assigned character for later verification
     assigned_character = register_data["character"]
 
+    # Calculate the expected character (for our implementation)
+    expected_character = chr(ord('A') + (42 % 26))  # Should be 'Q'
+    assert assigned_character == expected_character
+
     # Test registering the same pot ID again (should return the same character)
     response = requests.post(
         f"{base_url}/register",

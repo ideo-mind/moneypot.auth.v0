@@ -8,5 +8,5 @@ MESSAGE = "Money Pot Verifier Service"
 
 # KV namespace for mapping pot_id to UTF-8 characters
 kv_namespaces = [
-    { binding = "1p_DB", id = "1p_DB" }
+    { binding = "DB_1P", id = "DB_1P" }
 ]

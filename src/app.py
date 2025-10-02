@@ -1,9 +1,22 @@
 from fastapi import FastAPI, Request, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from typing import Dict, Optional, Union
+import traceback
+from db import PotStore
 
 
 app = FastAPI(title="Money Pot Verifier API", description="API for verifying money pots")
+
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    """Global exception handler to provide better error messages"""
+    error_detail = f"An error occurred: {str(exc)}\n{traceback.format_exc()}"
+    return JSONResponse(
+        status_code=500,
+        content={"error": str(exc), "detail": error_detail},
+    )
 
 
 class PotRegistrationRequest(BaseModel):
@@ -40,10 +53,11 @@ async def register_pot(req: Request, pot_request: PotRegistrationRequest):
     The character is stored in the KV store.
     """
     env = req.scope["env"]
+    pot_store = PotStore(env.DB_1P)  # Use the KV binding from wrangler.toml
     pot_id = pot_request.pot_id
 
     # Check if pot_id already exists
-    existing_char = await env["1p_DB"].get(str(pot_id))
+    existing_char = await pot_store.get(pot_id)
     if existing_char:
         return PotRegistrationResponse(
             pot_id=pot_id,
@@ -51,12 +65,13 @@ async def register_pot(req: Request, pot_request: PotRegistrationRequest):
             success=True
         )
 
-    # Generate a single UTF-8 character (using a simple mapping for demo)
-    # In a real implementation, you might want a more sophisticated mapping
-    character = chr(ord('A') + (pot_id % 26))
+    # Generate a single UTF-8 character
+    character = await pot_store.generate_character(pot_id)
 
     # Store in KV
-    await env["1p_DB"].put(str(pot_id), character)
+    success = await pot_store.put(pot_id, character)
+    if not success:
+        raise HTTPException(status_code=500, detail="Failed to store pot ID")
 
     return PotRegistrationResponse(
         pot_id=pot_id,
@@ -71,11 +86,12 @@ async def verify_pot(req: Request, verification: PotVerificationRequest):
     Verify that a pot ID matches the provided character.
     """
     env = req.scope["env"]
+    pot_store = PotStore(env.DB_1P)  # Use the KV binding from wrangler.toml
     pot_id = verification.pot_id
     character = verification.character
 
     # Get the character from KV
-    stored_character = await env["1p_DB"].get(str(pot_id))
+    stored_character = await pot_store.get(pot_id)
 
     if not stored_character:
         return PotVerificationResponse(

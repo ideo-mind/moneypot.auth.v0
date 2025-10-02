@@ -5,6 +5,9 @@ from app import app
 # Set up Jinja2 template engine
 environment = jinja2.Environment()
 template = environment.from_string("Hello, {{ name }}!")
+# Make the template available to app.py
+import app
+app.template = template
 
 
 class Default(WorkerEntrypoint):
