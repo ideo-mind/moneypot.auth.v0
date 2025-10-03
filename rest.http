@@ -1,60 +1,29 @@
-# Money Pot Verifier API
-# This file contains sample HTTP requests for testing the Money Pot Verifier API.
-# You can use this with REST Client extensions in VS Code or other HTTP client tools.
-
-@baseUrl = http://localhost:8787
-###
-GET {{baseUrl}}/debug
+GET {{u}}/debug
 Accept: application/json
-
-HTTP/1.1 200  - OK
-transfer-encoding: chunked
-content-type: application/json
-content-encoding: gzip
 ###
-GET {{baseUrl}}/
+GET {{u}}/
 Accept: application/json
-
-HTTP/1.1 200  - OK
-transfer-encoding: chunked
-content-type: application/json
-content-encoding: gzip
 ###
-GET {{baseUrl}}/status
+GET {{u}}/status
 Accept: application/json
-
-HTTP/1.1 200  - OK
-transfer-encoding: chunked
-content-type: application/json
-content-encoding: gzip
 ###
-POST {{baseUrl}}/register
+POST {{u}}/register
 Content-Type: application/json
 Accept: application/json
 
 {
     "pot_id": 42
 }
-
-HTTP/1.1 500  - Internal Server Error
-transfer-encoding: chunked
-content-type: application/json
-content-encoding: gzip
 ###
-POST {{baseUrl}}/register
+POST {{u}}/register
 Content-Type: application/json
 Accept: application/json
 
 {
     "pot_id": 123
 }
-
-HTTP/1.1 500  - Internal Server Error
-transfer-encoding: chunked
-content-type: application/json
-content-encoding: gzip
 ###
-POST {{baseUrl}}/verify
+POST {{u}}/verify
 Content-Type: application/json
 Accept: application/json
 
@@ -62,13 +31,8 @@ Accept: application/json
     "pot_id": 42,
     "character": "Q"
 }
-
-HTTP/1.1 200  - OK
-transfer-encoding: chunked
-content-type: application/json
-content-encoding: gzip
 ###
-POST {{baseUrl}}/verify
+POST {{u}}/verify
 Content-Type: application/json
 Accept: application/json
 
@@ -76,13 +40,8 @@ Accept: application/json
     "pot_id": 42,
     "character": "X"
 }
-
-HTTP/1.1 200  - OK
-transfer-encoding: chunked
-content-type: application/json
-content-encoding: gzip
 ###
-POST {{baseUrl}}/verify
+POST {{u}}/verify
 Content-Type: application/json
 Accept: application/json
 
@@ -90,8 +49,3 @@ Accept: application/json
     "pot_id": 999,
     "character": "A"
 }
-
-HTTP/1.1 200  - OK
-transfer-encoding: chunked
-content-type: application/json
-content-encoding: gzip
