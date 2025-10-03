@@ -15,14 +15,6 @@ Accept: application/json
     "pot_id": 42
 }
 ###
-POST {{u}}/register
-Content-Type: application/json
-Accept: application/json
-
-{
-    "pot_id": 123
-}
-###
 POST {{u}}/verify
 Content-Type: application/json
 Accept: application/json
