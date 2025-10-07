@@ -6,6 +6,11 @@ Accept: application/json
 ###
 GET {{u}}/status
 Accept: application/json
+
+HTTP/1.1 200  - OK
+transfer-encoding: chunked
+content-type: application/json
+content-encoding: gzip
 ###
 POST {{u}}/register
 Content-Type: application/json
@@ -14,6 +19,11 @@ Accept: application/json
 {
     "pot_id": 42
 }
+
+HTTP/1.1 500  - Internal Server Error
+transfer-encoding: chunked
+content-type: application/json
+content-encoding: gzip
 ###
 POST {{u}}/verify
 Content-Type: application/json
